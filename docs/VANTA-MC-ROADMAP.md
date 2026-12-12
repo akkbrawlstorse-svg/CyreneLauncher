@@ -1,6 +1,6 @@
 # VANTA MC — Engineering Plan
 
-Status: initial source map recorded; implementation design is next. No build or PS4 test is claimed.
+Status: initial source map recorded; first branding patch committed. No build or PS4 test is claimed.
 
 ## Target
 Develop VANTA MC as a PS4/Orbis Minecraft Java launcher based on this repository, targeting PS4 Pro with GoldHEN on firmware 13.51. The first deliverable is a reproducible, buildable launcher variant—not a promise of a ready-to-install PKG.
@@ -37,11 +37,13 @@ The detailed initial map and compatibility constraints are in [VANTA-SOURCE-AUDI
 ### Phase 1 — Source audit
 - [x] Identify the native runner entry, Java bootstrap, GPU/LWJGL areas and build orchestration.
 - [x] Identify the existing host-test and lightweight CI entry points.
-- [ ] Trace the player-facing launcher UI source and settings persistence end-to-end.
+- [x] Locate the player-facing launcher UI entry and screen renderer (`graphics-probe/launcher/java/orbis/launcher/Launcher.java`, `LauncherScreen.java`).
+- [ ] Trace settings persistence end-to-end.
 - [ ] Inspect the latest branch CI run and establish a passing/failing baseline.
 
 ### Phase 2 — VANTA foundation
-- [ ] Define VANTA branding using existing UI conventions.
+- [x] Apply initial VANTA branding to the window title, in-app header, and PS4 package display title.
+- [ ] Review and replace the home-screen icon artwork.
 - [ ] Add a disabled-by-default feature/configuration boundary.
 - [ ] Preserve account handling, instance storage, and existing worlds.
 

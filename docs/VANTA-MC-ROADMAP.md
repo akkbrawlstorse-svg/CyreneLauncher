@@ -1,9 +1,8 @@
 # VANTA MC — Engineering Plan
 
-Status: bootstrap branch created; implementation has not started.
+Status: initial source map recorded; implementation design is next. No build or PS4 test is claimed.
 
 ## Target
-
 Develop VANTA MC as a PS4/Orbis Minecraft Java launcher based on this repository, targeting PS4 Pro with GoldHEN on firmware 13.51. The first deliverable is a reproducible, buildable launcher variant—not a promise of a ready-to-install PKG.
 
 ## Non-negotiable constraints
@@ -15,60 +14,60 @@ Develop VANTA MC as a PS4/Orbis Minecraft Java launcher based on this repository
 - Do not claim PS4 compatibility, FPS gains, or a successful PKG until the relevant build and console tests have actually passed.
 - Keep changes small and independently testable; retain a clear rollback path.
 
-## Repository facts confirmed during bootstrap
+## Confirmed repository map
 
-- The project is a native PS4/Orbis launcher with a C launcher entry point and a separate Java application tree under `orbis-java-app/`.
-- Build and packaging are driven by the repository's `orbis` CLI and pinned component repositories.
-- The documented full build expects Linux x86_64, Python 3.12, host JDKs, LLVM/Clang, CMake, Ninja, .NET, PS4 SDK/toolchain inputs, and package tooling.
-- GitHub Actions can provision the documented toolchain and build a package, but package validation alone does not prove it works on a physical PS4.
-- Existing package identity and `/data/orbis-jdk` paths are compatibility-sensitive.
+- Native launcher/runner entry: `orbis-java-app/launcher.c`.
+- Java runner bootstrap: `orbis-java-app/src/runner/Main.java`.
+- Runner GPU/LWJGL code: `orbis-java-app/src/runner/gpu` and `orbis-java-app/src/runner/lwjgl`.
+- Graphics integration/probe area: `graphics-probe/launcher`.
+- Build orchestration: `./orbis` → `tools/cyrene.py`.
+- Runner checks/package targets: `make -C orbis-java-app check` and `make -C orbis-java-app package`.
+- Root CI currently runs the Python unit suite under `tools/tests` and `./orbis --help`.
+- Full build prerequisites and pinned component model are documented in `docs/BUILDING.md`.
+
+The detailed initial map and compatibility constraints are in [VANTA-SOURCE-AUDIT.md](VANTA-SOURCE-AUDIT.md).
 
 ## Work sequence
 
 ### Phase 0 — Safe bootstrap
-- Create and use the `vanta-mc` branch.
-- Keep the `main` branch untouched.
-- Record the build requirements and compatibility risks.
+- [x] Create and use the `vanta-mc` branch.
+- [x] Keep the `main` branch untouched.
+- [x] Record initial build requirements and compatibility risks.
 
 ### Phase 1 — Source audit
-- Map launcher UI, navigation, settings, instance management, Java runtime selection, graphics setup, and package assembly.
-- Identify existing extension points before changing code.
-- Inspect tests and CI workflows; establish a baseline.
+- [x] Identify the native runner entry, Java bootstrap, GPU/LWJGL areas and build orchestration.
+- [x] Identify the existing host-test and lightweight CI entry points.
+- [ ] Trace the player-facing launcher UI source and settings persistence end-to-end.
+- [ ] Inspect the latest branch CI run and establish a passing/failing baseline.
 
 ### Phase 2 — VANTA foundation
-- Define the VANTA branding and a minimal UI entry point using existing UI conventions.
-- Add a feature/configuration boundary so VANTA-specific behavior can be disabled safely.
-- Preserve account handling, instance storage, and existing worlds.
+- [ ] Define VANTA branding using existing UI conventions.
+- [ ] Add a disabled-by-default feature/configuration boundary.
+- [ ] Preserve account handling, instance storage, and existing worlds.
 
 ### Phase 3 — Functional integration
-- Implement only features supported by the existing PS4 runtime and verified APIs.
-- Add unit or integration tests for each changed subsystem.
-- Avoid unsupported PC-only APIs and desktop-only dependencies in Orbis code.
+- [ ] Implement only features supported by the existing PS4 runtime and verified APIs.
+- [ ] Add tests for each changed subsystem.
+- [ ] Avoid unsupported PC-only APIs and desktop-only dependencies in Orbis code.
 
 ### Phase 4 — Build and validation
-- Run the repository's documented checks and GitHub Actions.
-- Fix reproducible failures before expanding scope.
-- Produce a PKG only after all required build and packaging checks pass.
-- Mark physical-console testing separately from CI validation.
+- [ ] Run repository checks and GitHub Actions.
+- [ ] Fix reproducible failures before expanding scope.
+- [ ] Produce a PKG only after required build and packaging checks pass.
+- [ ] Mark physical-console testing separately from CI validation.
 
 ### Phase 5 — PS4 Pro testing and release
-- Test installation, startup, sign-in, instance creation, game launch, controller navigation, logs, and world preservation on the target console.
-- Record firmware, GoldHEN version, package hash, Minecraft version, loader, and observed results.
-- Publish only a tested build, with known limitations stated.
+- [ ] Test installation, startup, sign-in, instance creation, game launch, controller navigation, logs, and world preservation on the target console.
+- [ ] Record firmware, GoldHEN version, package hash, Minecraft version, loader, and observed results.
+- [ ] Publish only a tested build, with known limitations stated.
 
-## Current blockers and how they are handled
+## Current blockers and handling
 
-| Blocker | Safe response |
+| Blocker | Handling |
 | --- | --- |
-| No local Linux x86_64 build host confirmed | Use the repository's documented GitHub Actions workflow if permissions and required secrets are available. |
-| SDK/toolchain or release credentials unavailable | Stop at the failing stage and report the exact missing dependency; never fabricate a build result. |
-| PS4 hardware testing unavailable | Label the package as CI-built but console-unverified. |
-| Feature requires unsupported native/graphics behavior | Prototype behind a feature flag and keep the stable path unchanged. |
+| UI source seam not yet fully traced | Continue source audit; do not guess where to inject UI. |
+| No local Linux x86_64 build host confirmed | Use documented GitHub Actions where permissions/secrets allow. |
+| SDK/toolchain or release credentials unavailable | Stop at the failing stage and report the exact missing dependency. |
+| PS4 hardware testing unavailable | Label artifacts CI-built but console-unverified. |
+| Unsupported native/graphics behavior | Keep experiments isolated and disabled by default. |
 | Regression in existing launcher behavior | Revert the isolated commit and add a regression test before retrying. |
-
-## Immediate next tasks
-
-1. Inventory the source tree and identify the actual UI framework and entry points.
-2. Read the build/test workflows and determine which checks can run without secrets.
-3. Establish a baseline CI result on this branch.
-4. Propose the smallest VANTA UI change only after the source audit.

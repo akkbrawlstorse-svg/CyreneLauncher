@@ -466,6 +466,25 @@ public final class LauncherLogicTest {
         check(accounts.list().isEmpty(), "a fresh launcher does not create a user");
         check(accounts.defaultAccount() == null, "a fresh launcher has no default account");
         check(!accounts.hasOwnedMinecraft(), "a fresh launcher asks for an account before installing");
+        AccountStore.Account local = accounts.putOffline("LocalOnly");
+        accounts.selectDefault(local.id());
+        check(accounts.defaultAccount().id().equals(local.id()), "offline profiles can be created and selected without Microsoft sign-in");
+        AccountStore reopenedLocal = new AccountStore(root.resolve("home"), root.resolve("runner"));
+        check(reopenedLocal.defaultAccount().username().equals("LocalOnly"),
+                "offline profile metadata persists without Microsoft credentials");
+        try {
+            reopenedLocal.resolveAccount("");
+            check(false, "an offline profile cannot prepare a game launch without ownership");
+        } catch (IOException blocked) {
+            check(blocked.getMessage().contains("owns Minecraft"), "offline launch remains behind the ownership gate");
+        }
+        try {
+            reopenedLocal.offlineSession(local.id());
+            check(false, "an offline session cannot be issued without ownership");
+        } catch (IOException blocked) {
+            check(blocked.getMessage().contains("owns Minecraft"), "offline session remains behind the ownership gate");
+        }
+        reopenedLocal.remove(local.id());
         try {
             accounts.putMicrosoft("ffffffffffffffffffffffffffffffff", "TooLarge", "client", "x".repeat(20000));
             check(false, "oversized credentials must be rejected");

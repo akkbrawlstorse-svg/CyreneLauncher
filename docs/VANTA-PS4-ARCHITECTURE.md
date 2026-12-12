@@ -6,7 +6,7 @@ Status: architecture mapped from the current `vanta-mc` source branch. This docu
 
 VANTA MC is a distinct PS4/Orbis-branded launcher project built on the existing open-source Cyrene launcher/runtime foundation. It targets PS4 and PS4 Pro, not Android. Its own identity, UI decisions, configuration and release process must remain separate from upstream changes.
 
-The project does not bundle Minecraft game files or accounts and does not bypass Microsoft authentication or ownership checks. Offline profiles remain subject to the existing ownership gate in `AccountStore`.
+The project does not bundle Minecraft game files or accounts and does not bypass Microsoft authentication or ownership checks. Offline profile metadata can be created, selected and persisted without Microsoft sign-in; issuing an offline session and preparing a game launch still require a saved Microsoft account that owns Minecraft: Java Edition.
 
 ## Existing architecture confirmed in source
 

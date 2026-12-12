@@ -16,7 +16,7 @@ The project does not bundle Minecraft game files or accounts and does not bypass
 | Java runner | `orbis-java-app/src/runner` | Runtime bootstrap, GPU and LWJGL integration |
 | Launcher entry | `graphics-probe/launcher/java/orbis/launcher/Launcher.java` | Recovers pending work, resolves launch requests, refreshes account session, starts game |
 | Main launcher UI | `graphics-probe/launcher/java/orbis/launcher/LauncherScreen.java` | Instances, versions, mods, account, settings and browsing screens |
-| Account handling | `graphics-probe/launcher/java/orbis/launcher/AccountStore.java` and Microsoft auth classes | Stores account metadata and protected refresh credentials; offline profiles require an already verified owned account |
+| Account handling | `graphics-probe/launcher/java/orbis/launcher/AccountStore.java` and Microsoft auth classes | Stores account metadata and protected refresh credentials; offline profile metadata can be created and selected without Microsoft sign-in, but issuing an offline session and preparing a game launch still require a saved Microsoft account that owns Minecraft: Java Edition |
 | Version management | `graphics-probe/launcher/java/orbis/launcher/VersionStore.java` | Downloads and installs supported Minecraft versions and loader profiles |
 | Instance/configuration | `InstanceStore.java`, `LauncherConfig.java` | Per-instance game directories, settings and runtime selection |
 | Build/package | `./orbis`, `tools/cyrene.py`, `orbis-java-app/Makefile` | Builds launcher/runtime components and assembles a PS4 PKG |
@@ -43,7 +43,7 @@ The project does not bundle Minecraft game files or accounts and does not bypass
 
 ### M2 — Launch reliability
 - Trace and test instance selection, launch request recovery, account refresh, failure rollback and log handling.
-- Preserve credential redaction and existing ownership checks.
+- Preserve credential redaction and the ownership gate for installation, offline-session issuance and game launch. Offline profile metadata is independent of Microsoft sign-in, like a local identity manager; it does not grant game entitlement.
 - Test controller, keyboard and mouse navigation on console.
 
 ### M3 — Game and mod compatibility

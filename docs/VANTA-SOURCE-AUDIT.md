@@ -34,6 +34,13 @@ Status: initial repository map; no runtime or console validation claimed.
 5. Run the lightweight CI checks first. Run the full package workflow only when required repository secrets and toolchain inputs are available.
 6. Label all FPS expectations as unmeasured until tested on the target PS4 Pro with a recorded game version, render distance, resolution and world.
 
+## First implementation patch
+
+- The player-facing application is implemented in `graphics-probe/launcher/java/orbis/launcher/`; `Launcher.java` starts the screen and `LauncherScreen.java` owns the rendered interface.
+- The initial VANTA identity now appears in the GLFW window title and top navigation header through one shared `APP_NAME` constant.
+- `orbis-java-app/Makefile` now sets the PS4 package display title to `VANTA MC`; title ID and content ID are intentionally unchanged for compatibility.
+- `LauncherLogicTest` asserts the shared product name. The Java launcher host test has not yet been run in this environment.
+
 ## Findings that block a responsible code patch
 
 - The precise player-facing UI source entry point and its extension conventions have not yet been traced end-to-end.

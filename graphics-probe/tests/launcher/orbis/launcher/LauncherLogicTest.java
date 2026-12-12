@@ -484,7 +484,7 @@ public final class LauncherLogicTest {
         } catch (IOException blocked) {
             check(blocked.getMessage().contains("owns Minecraft"), "offline session remains behind the ownership gate");
         }
-        reopenedLocal.remove(local.id());
+        accounts.remove(local.id());
         try {
             accounts.putMicrosoft("ffffffffffffffffffffffffffffffff", "TooLarge", "client", "x".repeat(20000));
             check(false, "oversized credentials must be rejected");

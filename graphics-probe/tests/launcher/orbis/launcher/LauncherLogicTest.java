@@ -22,6 +22,7 @@ public final class LauncherLogicTest {
     private static final Input.Action[] ACTIONS = Input.Action.values();
 
     public static void main(String[] args) throws Exception {
+        check(LauncherScreen.APP_NAME.equals("VANTA MC"), "launcher identifies as VANTA MC");
         DownloadRecoveryTest.main(new String[]{Files.createTempDirectory("download-recovery-").toString()});
         LogSharingTest.main(new String[]{Files.createTempDirectory("log-sharing-").toString()});
         versionPredicates();

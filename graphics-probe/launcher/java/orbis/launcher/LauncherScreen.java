@@ -35,6 +35,7 @@ import static org.lwjgl.glfw.GLFW.*;
  * results are applied on this, the GL thread.
  */
 class LauncherScreen {
+    static final String APP_NAME = "VANTA MC";
     private enum Page { INSTANCES, MODS, ACCOUNTS, SETTINGS, BROWSE, PROJECT, VERSIONS, CREATE }
     private enum Tab { DESCRIPTION, GALLERY, VERSIONS }
     private enum Zone { ACTIONS, TABS, CONTENT }
@@ -183,7 +184,7 @@ class LauncherScreen {
         glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 2);
         glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
         glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GLFW_TRUE);
-        window = glfwCreateWindow(1920, 1080, "Cyrene Launcher", 0, 0);
+        window = glfwCreateWindow(1920, 1080, APP_NAME, 0, 0);
         if (window == 0) throw new IllegalStateException("window creation failed");
         glfwMakeContextCurrent(window);
         glfwSwapInterval(1);
@@ -1992,7 +1993,7 @@ class LauncherScreen {
             r.roundImage(r.artwork(), 60 * s, 26 * s, logo, logo, 16 * s, BAR);
             r.roundFrame(60 * s, 26 * s, logo, logo, 16 * s, LINE);
         } else r.roundRect(60 * s, 26 * s, logo, logo, 14 * s, ACCENT);
-        r.textMiddle("Cyrene Launcher", 160 * s, 26 * s, 46 * s, 3.6f * s, TEXT);
+        r.textMiddle(APP_NAME, 160 * s, 26 * s, 46 * s, 3.6f * s, TEXT);
         // The console and the mode it runs the launcher in, as the runner detected them.
         String[] mode = consoleMode(System.getProperty("orbis.console.mode", ""));
         int modeColor = mode[1].equals("pro") ? ACCENT_HI : mode[1].equals("pro-base") ? WARN : DIM;
